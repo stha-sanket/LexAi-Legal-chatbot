@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}Profile — LexAI{% endblock %}
+{% block extra_css %}
+<style>
+    .avatar-circle {
+        width: 80px; height: 80px;
+        background: var(--navy);
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-family: 'Playfair Display', serif;
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--gold);
+        margin: 0 auto 1rem;
+    }
+
+    .profile-name { font-size: 1.2rem; text-align: center; margin-bottom: .2rem; }
+    .profile-since { text-align: center; font-size: .8rem; color: var(--text-sec); margin-bottom: 1.25rem; font-family: 'Inter', sans-serif; }
+
+    .info-list { list-style: none; padding: 0; margin: 0; }
+    .info-list li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: .65rem 0;
+        border-bottom: 1px solid var(--border);
+        font-size: .88rem;
+    }
+    .info-list li:last-child { border-bottom: none; }
+    .info-list .il-key { color: var(--text-sec); display: flex; align-items: center; gap: 7px; }
+    .info-list .il-val { font-weight: 600; color: var(--text); }
+
+    .badge-active { background: #eaf7f1; color: var(--success); border-radius: 99px; padding: .25rem .7rem; font-size: .75rem; font-weight: 700; }
+    .badge-inactive { background: #fdecea; color: var(--danger); border-radius: 99px; padding: .25rem .7rem; font-size: .75rem; font-weight: 700; }
+
+    .action-link {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: .7rem 1rem;
+        border-radius: var(--radius-sm);
+        color: var(--text);
+        font-size: .88rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background .18s, color .18s;
+        margin-bottom: 4px;
+    }
+    .action-link:hover { background: var(--gold-pale); color: var(--navy); }
+    .action-link.danger:hover { background: #fdecea; color: var(--danger); }
+    .action-link i { width: 18px; text-align: center; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="row g-4">
+    <!-- Sidebar -->
+    <div class="col-lg-4 col-md-5">
+        <div class="card">
+            <div class="card-body">
+                <div class="avatar-circle">{{ user.username[0].upper() }}</div>
+                <div class="profile-name">{{ user.username }}</div>
+                <div class="profile-since">Member since {{ user.created_at.strftime('%B %Y') }}</div>
+
+                <ul class="info-list">
+                    <li>
+                        <span class="il-key"><i class="bi bi-envelope"></i>Email</span>
+                        <span class="il-val">{{ user.email }}</span>
+                    </li>
+                    <li>
+                        <span class="il-key"><i class="bi bi-shield-check"></i>Status</span>
+                        <span>
+                            {% if user.is_active %}
+                            <span class="badge-active">Active</span>
+                            {% else %}
+                            <span class="badge-inactive">Inactive</span>
+                            {% endif %}
+                        </span>
+                    </li>
+                </ul>
+
+                <div class="mt-3 pt-3" style="border-top:1px solid var(--border)">
+                    <a href="/chatbot" class="action-link"><i class="bi bi-chat-dots"></i>Open Assistant</a>
+                    <a href="/logout" class="action-link danger"><i class="bi bi-box-arrow-right"></i>Logout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main area — extend with chat stats etc. -->
+    <div class="col-lg-8 col-md-7">
+        <div class="card">
+            <div class="card-header">Quick Access</div>
+            <div class="card-body" style="text-align:center;padding:3rem 1.5rem">
+                <i class="bi bi-chat-square-quote" style="font-size:3rem;color:var(--gold);opacity:.5;display:block;margin-bottom:1rem"></i>
+                <p style="color:var(--text-sec);font-size:.93rem;margin-bottom:1.5rem">
+                    Ready to get legal answers? Open the assistant to start or continue a conversation.
+                </p>
+                <a href="/chatbot" class="btn btn-primary btn-lg">
+                    <i class="bi bi-chat-dots me-2"></i>Open Legal Assistant
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}LexAI — Legal Assistant{% endblock %}</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    {% block extra_css %}{% endblock %}
+
+    <style>
+        :root {
+            --navy:      #0f1f3d;
+            --navy-md:   #162847;
+            --navy-lt:   #1e3561;
+            --gold:      #c9a84c;
+            --gold-lt:   #e8d5a0;
+            --gold-pale: #fdf8ee;
+            --slate:     #6b7a96;
+            --border:    #dde2ec;
+            --bg:        #f5f7fb;
+            --surface:   #ffffff;
+            --text:      #1a2540;
+            --text-sec:  #5a6680;
+            --danger:    #c0392b;
+            --success:   #1e7e51;
+            --radius:    12px;
+            --radius-sm: 7px;
+            --shadow-sm: 0 1px 6px rgba(15,31,61,.07);
+            --shadow:    0 4px 20px rgba(15,31,61,.11);
+            --shadow-lg: 0 8px 40px rgba(15,31,61,.16);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-size: 15px;
+            line-height: 1.65;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        /* ── NAVBAR ── */
+        .navbar {
+            background: var(--navy);
+            padding: .8rem 0;
+            border-bottom: 2px solid var(--navy-lt);
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--gold) !important;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            letter-spacing: .01em;
+        }
+
+        .navbar-brand .brand-icon {
+            width: 32px; height: 32px;
+            background: var(--gold);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--navy);
+            font-size: .85rem;
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,.7) !important;
+            font-size: .875rem;
+            font-weight: 500;
+            padding: .45rem .8rem !important;
+            border-radius: var(--radius-sm);
+            transition: color .18s, background .18s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--gold) !important;
+            background: rgba(201,168,76,.1);
+        }
+
+        .nav-link-auth {
+            border: 1px solid rgba(255,255,255,.2);
+            margin-left: 5px;
+        }
+
+        .nav-link-auth.primary {
+            background: var(--gold);
+            color: var(--navy) !important;
+            border-color: var(--gold);
+            font-weight: 600;
+        }
+
+        .nav-link-auth.primary:hover {
+            background: var(--gold-lt);
+            border-color: var(--gold-lt);
+        }
+
+        .dropdown-menu {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow);
+            padding: .4rem;
+        }
+
+        .dropdown-item {
+            border-radius: 6px;
+            font-size: .875rem;
+            padding: .55rem .85rem;
+            color: var(--text);
+            transition: background .15s;
+        }
+
+        .dropdown-item:hover { background: var(--gold-pale); color: var(--navy); }
+
+        /* ── BUTTONS ── */
+        .btn {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            transition: all .18s;
+            font-size: .875rem;
+        }
+
+        .btn-primary {
+            background: var(--navy);
+            border-color: var(--navy);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: var(--navy-lt);
+            border-color: var(--navy-lt);
+            box-shadow: 0 4px 14px rgba(15,31,61,.3);
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--navy);
+            font-weight: 700;
+        }
+        .btn-gold:hover {
+            background: #b8923f;
+            border-color: #b8923f;
+            color: var(--navy);
+            box-shadow: 0 4px 14px rgba(201,168,76,.4);
+        }
+
+        .btn-outline-secondary {
+            border-color: var(--border);
+            color: var(--text-sec);
+        }
+        .btn-outline-secondary:hover {
+            background: var(--bg);
+            border-color: #c4cad8;
+            color: var(--text);
+        }
+
+        .btn-outline-light {
+            border-color: rgba(255,255,255,.3);
+            color: rgba(255,255,255,.8);
+        }
+        .btn-outline-light:hover {
+            background: rgba(255,255,255,.1);
+            color: #fff;
+        }
+
+        .btn-lg { padding: .7rem 1.8rem; font-size: .97rem; }
+
+        /* ── CARDS ── */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            border-radius: var(--radius) var(--radius) 0 0 !important;
+            padding: 1rem 1.4rem;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .card-header.navy {
+            background: var(--navy);
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+        }
+
+        .card-body { padding: 1.5rem; }
+
+        /* ── FORMS ── */
+        .form-control, .form-select {
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: .6rem .9rem;
+            font-size: .9rem;
+            color: var(--text);
+            transition: border-color .18s, box-shadow .18s;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201,168,76,.18);
+            outline: none;
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: .83rem;
+            color: var(--text);
+            margin-bottom: .3rem;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+        }
+
+        /* ── ALERTS ── */
+        .alert {
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: .88rem;
+        }
+        .alert-warning {
+            background: #fef9ec;
+            color: #7a5a00;
+            border-left: 3px solid var(--gold);
+        }
+        .alert-danger { background: #fdecea; color: var(--danger); }
+        .alert-success { background: #eaf7f1; color: var(--success); }
+
+        /* ── MAIN ── */
+        main {
+            flex: 1;
+            padding: 2.5rem 0;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--navy);
+            color: rgba(255,255,255,.5);
+            padding: 1.4rem 0;
+            font-size: .8rem;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        footer strong { color: var(--gold); font-style: normal; }
+
+        /* ── UTILS ── */
+        .text-gold { color: var(--gold) !important; }
+        .text-navy { color: var(--navy) !important; }
+        .bg-navy   { background: var(--navy) !important; }
+        .bg-gold   { background: var(--gold) !important; }
+
+        .divider-gold {
+            height: 2px;
+            width: 48px;
+            background: var(--gold);
+            border-radius: 99px;
+            margin: .75rem 0 1.25rem;
+        }
+
+        @media (max-width: 768px) {
+            main { padding: 1.5rem 0; }
+            .card-body { padding: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="brand-icon"><i class="bi bi-scales"></i></span>
+                LexAI
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    style="color:rgba(255,255,255,.7)">
+                <i class="bi bi-list fs-4"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto gap-1">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/"><i class="bi bi-house me-1"></i>Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/about"><i class="bi bi-info-circle me-1"></i>About</a>
+                    </li>
+                    {% if user %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="/chatbot"><i class="bi bi-chat-dots me-1"></i>Assistant</a>
+                    </li>
+                    {% endif %}
+                </ul>
+                <ul class="navbar-nav gap-1 align-items-lg-center">
+                    {% if user %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link nav-link-auth dropdown-toggle d-flex align-items-center gap-2"
+                           href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <span style="width:26px;height:26px;background:var(--gold);border-radius:50%;
+                                         display:flex;align-items:center;justify-content:center;
+                                         font-size:.7rem;color:var(--navy);font-weight:700">
+                                {{ user.username[0].upper() }}
+                            </span>
+                            {{ user.username }}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="/profile">
+                                <i class="bi bi-person me-2"></i>Profile</a></li>
+                            <li><hr class="dropdown-divider my-1"></li>
+                            <li><a class="dropdown-item text-danger" href="/logout">
+                                <i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                        </ul>
+                    </li>
+                    {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-auth" href="/login">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-auth primary" href="/signup">Sign Up</a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p class="mb-1">&copy; 2025 <strong>LexAI</strong>. All rights reserved.</p>
+            <p class="mb-0" style="font-size:.75rem;opacity:.6">
+                This is a demo application. Not intended as professional legal advice.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

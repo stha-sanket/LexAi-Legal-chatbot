@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Error — LexAI{% endblock %}
+{% block content %}
+<div class="row justify-content-center" style="padding:2rem 0">
+    <div class="col-md-6 col-lg-5 text-center">
+        <div style="font-size:4rem;margin-bottom:1rem">⚖️</div>
+        <h2 style="font-size:1.5rem;margin-bottom:.5rem">Something went wrong</h2>
+        <p style="font-size:2.5rem;font-family:'Playfair Display',serif;font-weight:700;color:var(--gold);line-height:1;margin:.5rem 0">
+            {{ status_code }}
+        </p>
+        <p style="color:var(--text-sec);font-size:.93rem;margin-bottom:2rem">{{ error_message }}</p>
+        <a href="/" class="btn btn-primary btn-lg">
+            <i class="bi bi-house-door me-2"></i>Return to Home
+        </a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}About — LexAI{% endblock %}
+{% block extra_css %}
+<style>
+    .about-header { padding: 2.5rem 0 1.5rem; }
+    .about-header h1 { font-size: 2.2rem; margin-bottom: .5rem; }
+    .feature-row { display:flex; align-items:flex-start; gap:1rem; margin-bottom:1rem; }
+    .feature-row .fi { width:36px; height:36px; background:var(--gold-pale); border:1px solid var(--gold-lt); border-radius:9px; display:flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--gold); font-size:.95rem; }
+    .feature-row .ft h6 { font-family:'Inter',sans-serif; font-size:.93rem; font-weight:600; margin-bottom:.15rem; color:var(--navy); }
+    .feature-row .ft p  { font-size:.83rem; color:var(--text-sec); margin:0; }
+    .disclaimer-banner { background:var(--navy); border-radius:var(--radius); padding:2rem 2rem; color:#fff; position:relative; overflow:hidden; }
+    .disclaimer-banner::before { content:'⚖'; position:absolute; right:1.5rem; top:50%; transform:translateY(-50%); font-size:5rem; opacity:.08; }
+    .disclaimer-banner h4 { font-family:'Playfair Display',serif; color:var(--gold); margin-bottom:.75rem; }
+    .disclaimer-banner p  { font-size:.88rem; opacity:.8; margin:0; }
+    .contact-link { color:var(--gold); font-weight:600; text-decoration:none; }
+    .contact-link:hover { color:var(--gold-lt); }
+</style>
+{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 offset-lg-2">
+        <div class="about-header">
+            <h1>About LexAI</h1>
+            <div class="divider-gold"></div>
+            <p class="text-muted" style="font-size:.97rem">An AI-powered assistant designed to make legal information in Nepal more accessible.</p>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header">What We Offer</div>
+            <div class="card-body">
+                <p style="font-size:.93rem;color:var(--text-sec);margin-bottom:1.5rem">
+                    LexAI is an AI-powered assistant that provides general information on Nepali legal topics. Ask questions in plain language and get clear, referenced answers instantly.
+                </p>
+
+                <div class="feature-row">
+                    <div class="fi"><i class="bi bi-lightning-charge"></i></div>
+                    <div class="ft">
+                        <h6>Instant Responses</h6>
+                        <p>Get answers to legal questions in seconds, any time of day.</p>
+                    </div>
+                </div>
+                <div class="feature-row">
+                    <div class="fi"><i class="bi bi-book"></i></div>
+                    <div class="ft">
+                        <h6>Source Citations</h6>
+                        <p>Every answer references the relevant act or document for your own research.</p>
+                    </div>
+                </div>
+                <div class="feature-row">
+                    <div class="fi"><i class="bi bi-clock-history"></i></div>
+                    <div class="ft">
+                        <h6>Saved History</h6>
+                        <p>Your chat history is saved to your account for easy reference later.</p>
+                    </div>
+                </div>
+                <div class="feature-row">
+                    <div class="fi"><i class="bi bi-chat-dots"></i></div>
+                    <div class="ft">
+                        <h6>Natural Conversation</h6>
+                        <p>Ask follow-up questions naturally — LexAI understands context across a conversation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="disclaimer-banner mb-4">
+            <h4><i class="bi bi-exclamation-triangle me-2"></i>Important Disclaimer</h4>
+            <p>
+                The information provided by LexAI is for general informational purposes only and is <strong>not legal advice</strong>.
+                This tool cannot replace the expertise of a qualified legal professional.
+                For specific legal issues, please consult a licensed attorney in your jurisdiction.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Contact</div>
+            <div class="card-body" style="font-size:.9rem;color:var(--text-sec)">
+                Questions, feedback, or concerns? Reach us at:
+                <a href="mailto:support@legalchatbot.example.com" class="contact-link ms-1">
+                    <i class="bi bi-envelope me-1"></i>support@legalchatbot.example.com
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

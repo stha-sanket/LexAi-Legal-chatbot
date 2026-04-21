@@ -1,0 +1,237 @@
+{% extends "base.html" %}
+
+{% block title %}LexAI — AI Legal Assistant{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Hero */
+    .hero {
+        padding: 3.5rem 0 2.5rem;
+    }
+
+    .hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--gold-pale);
+        border: 1px solid var(--gold-lt);
+        color: #8a6820;
+        font-size: .75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: .07em;
+        padding: .3rem .9rem;
+        border-radius: 99px;
+        margin-bottom: 1.4rem;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.1rem, 5vw, 3.2rem);
+        line-height: 1.15;
+        letter-spacing: -.5px;
+        margin-bottom: 1rem;
+        color: var(--navy);
+    }
+
+    .hero h1 span { color: var(--gold); }
+
+    .hero p.lead {
+        font-family: 'Inter', sans-serif;
+        font-size: 1.05rem;
+        color: var(--text-sec);
+        max-width: 500px;
+        margin-bottom: 2rem;
+    }
+
+    .hero-img {
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-lg);
+        width: 100%;
+        object-fit: cover;
+        max-height: 380px;
+    }
+
+    /* Steps */
+    .steps-section { padding: 3rem 0 1rem; }
+
+    .steps-section h2 {
+        font-size: 1.8rem;
+        text-align: center;
+        margin-bottom: .4rem;
+    }
+
+    .steps-section .section-sub {
+        text-align: center;
+        color: var(--text-sec);
+        font-size: .9rem;
+        margin-bottom: 2.5rem;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .step-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 2rem 1.75rem;
+        height: 100%;
+        text-align: center;
+        position: relative;
+        transition: transform .22s, box-shadow .22s;
+    }
+
+    .step-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow);
+    }
+
+    .step-num {
+        display: inline-flex;
+        width: 42px; height: 42px;
+        border-radius: 50%;
+        background: var(--navy);
+        color: var(--gold);
+        font-family: 'Playfair Display', serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.1rem;
+    }
+
+    .step-icon {
+        font-size: 2rem;
+        color: var(--gold);
+        display: block;
+        margin-bottom: .75rem;
+    }
+
+    .step-card h3 { font-size: 1.05rem; margin-bottom: .45rem; }
+    .step-card p  { font-size: .87rem; color: var(--text-sec); margin: 0; font-family: 'Inter', sans-serif; }
+
+    /* Disclaimer strip */
+    .disclaimer-strip {
+        background: var(--gold-pale);
+        border: 1px solid var(--gold-lt);
+        border-radius: var(--radius);
+        padding: 1.25rem 1.5rem;
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-top: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .disclaimer-strip i { color: var(--gold); font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; }
+    .disclaimer-strip p { margin: 0; font-size: .85rem; color: #7a5a00; font-family: 'Inter', sans-serif; }
+
+    /* Feature chips */
+    .feature-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.75rem; }
+
+    .fchip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 99px;
+        padding: .35rem .9rem;
+        font-size: .8rem;
+        color: var(--text-sec);
+        font-weight: 500;
+    }
+
+    .fchip i { color: var(--gold); }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+    <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+            <div class="hero-eyebrow">
+                <i class="bi bi-shield-check"></i>
+                AI-Powered Legal Research
+            </div>
+            <h1>Your <span>legal questions</span>,<br>answered instantly.</h1>
+            <p class="lead">
+                LexAI gives you clear, reliable information on Nepali law — from consumer rights to digital transactions — available 24/7.
+            </p>
+
+            {% if user %}
+            <div class="d-flex gap-3 flex-wrap">
+                <a href="/chatbot" class="btn btn-gold btn-lg">
+                    <i class="bi bi-chat-dots me-2"></i>Open Assistant
+                </a>
+                <a href="/profile" class="btn btn-outline-secondary btn-lg">
+                    <i class="bi bi-person me-2"></i>My Profile
+                </a>
+            </div>
+            {% else %}
+            <div class="d-flex gap-3 flex-wrap">
+                <a href="/signup" class="btn btn-gold btn-lg">
+                    <i class="bi bi-person-plus me-2"></i>Get Started Free
+                </a>
+                <a href="/login" class="btn btn-outline-secondary btn-lg">
+                    Sign In
+                </a>
+            </div>
+            {% endif %}
+
+            <div class="feature-chips">
+                <span class="fchip"><i class="bi bi-lightning-charge"></i>Instant answers</span>
+                <span class="fchip"><i class="bi bi-book"></i>Source citations</span>
+                <span class="fchip"><i class="bi bi-clock-history"></i>Chat history</span>
+                <span class="fchip"><i class="bi bi-lock"></i>Private & secure</span>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80"
+                 class="hero-img" alt="Legal scales of justice">
+        </div>
+    </div>
+</section>
+
+<!-- DISCLAIMER -->
+<div class="disclaimer-strip">
+    <i class="bi bi-exclamation-triangle-fill"></i>
+    <p>
+        <strong>Important:</strong> LexAI provides general legal information only and is not a substitute for professional legal advice.
+        For specific legal matters, please consult a qualified attorney in your jurisdiction.
+    </p>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="steps-section">
+    <h2>How It Works</h2>
+    <p class="section-sub">Three simple steps to get the legal information you need.</p>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="step-card">
+                <div class="step-num">1</div>
+                <i class="bi bi-person-plus step-icon"></i>
+                <h3>Create an Account</h3>
+                <p>Sign up for free to access the assistant and have your chat history saved automatically.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="step-card">
+                <div class="step-num">2</div>
+                <i class="bi bi-chat-text step-icon"></i>
+                <h3>Ask Your Question</h3>
+                <p>Type any legal question in plain language. LexAI understands context and follows up naturally.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="step-card">
+                <div class="step-num">3</div>
+                <i class="bi bi-journal-bookmark step-icon"></i>
+                <h3>Review &amp; Reference</h3>
+                <p>Get cited answers with source references. Revisit past conversations anytime from your account.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

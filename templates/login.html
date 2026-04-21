@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Sign In — LexAI{% endblock %}
+{% block extra_css %}
+<style>
+    .auth-wrap { min-height: 68vh; display:flex; align-items:center; justify-content:center; padding: 2rem 0; }
+    .auth-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:2.5rem; width:100%; max-width:420px; box-shadow:var(--shadow); }
+    .auth-brand-icon { width:52px; height:52px; background:var(--navy); border-radius:13px; display:flex; align-items:center; justify-content:center; margin-bottom:1.4rem; }
+    .auth-brand-icon i { color:var(--gold); font-size:1.4rem; }
+    .auth-card h2 { font-size:1.65rem; letter-spacing:-.3px; margin-bottom:.25rem; }
+    .auth-card .auth-sub { color:var(--text-sec); font-size:.88rem; margin-bottom:1.9rem; font-family:'Inter',sans-serif; }
+    .auth-footer { text-align:center; font-size:.85rem; color:var(--text-sec); margin-top:1.4rem; font-family:'Inter',sans-serif; }
+    .auth-footer a { color:var(--navy); font-weight:600; text-decoration:none; }
+    .auth-footer a:hover { color:var(--gold); }
+    .input-wrap { position:relative; }
+    .input-wrap .iicon { position:absolute; left:11px; top:50%; transform:translateY(-50%); color:var(--slate); font-size:.85rem; pointer-events:none; }
+    .input-wrap .form-control { padding-left:2.2rem; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+    <div class="auth-card">
+        <div class="auth-brand-icon"><i class="bi bi-scales"></i></div>
+        <h2>Welcome back</h2>
+        <p class="auth-sub">Sign in to continue your legal research.</p>
+
+        {% if error %}
+        <div class="alert alert-danger mb-3">{{ error }}</div>
+        {% endif %}
+
+        <form method="post" action="/login">
+            <div class="mb-3">
+                <label for="username" class="form-label">Username</label>
+                <div class="input-wrap">
+                    <i class="bi bi-person iicon"></i>
+                    <input type="text" class="form-control" id="username" name="username" placeholder="Your username" required>
+                </div>
+            </div>
+            <div class="mb-4">
+                <label for="password" class="form-label">Password</label>
+                <div class="input-wrap">
+                    <i class="bi bi-lock iicon"></i>
+                    <input type="password" class="form-control" id="password" name="password" placeholder="Your password" required>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 btn-lg">
+                <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+            </button>
+        </form>
+        <div class="auth-footer">
+            No account yet? <a href="/signup">Create one &rarr;</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
